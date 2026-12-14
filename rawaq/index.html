@@ -1,0 +1,1007 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>منصة رواق الانتظار الذكي</title>
+<meta name="claude:search" content="صفحة عربية تفاعلية لمعلمات المرحلة المتوسطة: جدول حصص ومؤقت، ورحلة أنشطة متدرجة على زمن الحصة بمستويات بلوم، وروابط نافس وخطة استثمار حصص الانتظار، وشواهد وإنفوجرافيك قابل للطباعة. تعمل دون خادم وتحفظ البيانات على الجهاز.">
+<style>
+:root{--paper:#F3F6F4;--surface:#FFFFFF;--ink:#12302D;--muted:#4F6B68;--line:#D3DFDB;--teal:#0F6B60;--teal-ink:#0A4B44;--tint:#E3F0EC;--marigold:#E9A93B;--brick:#A8402B;--ok:#1F6B3B}
+*{box-sizing:border-box}
+body{margin:0;font-family:"IBM Plex Sans Arabic","Noto Kufi Arabic",Tahoma,"Segoe UI",sans-serif;background:var(--paper);color:var(--ink);font-size:17px;line-height:1.75}
+header{background:var(--ink);color:#fff;padding:14px 16px 0;border-bottom:4px solid var(--marigold);position:sticky;top:0;z-index:10}
+header h1{margin:0;font-size:22px;font-weight:700}
+header small{display:block;color:#A9C9C3;font-size:14px}
+header .saved{display:block;color:#CFE3DE;font-size:13px}
+nav{display:flex;margin-top:10px;overflow-x:auto}
+nav button{flex:1;background:transparent;color:#CFE3DE;border:0;border-bottom:3px solid transparent;padding:12px 6px;font:inherit;font-size:15px;min-height:46px;cursor:pointer;white-space:nowrap}
+nav button:hover{color:#fff}
+nav button.on{color:#fff;border-bottom-color:var(--marigold);font-weight:700}
+main{max-width:1000px;margin:0 auto;padding:22px 16px 48px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px;margin-bottom:16px}
+h2{font-size:20px;margin:0 0 12px;font-weight:700}
+h3{font-size:17px;margin:16px 0 6px;font-weight:700}
+.btn{background:var(--teal);color:#fff;border:1px solid var(--teal);border-radius:4px;padding:9px 16px;font:inherit;font-size:16px;min-height:44px;cursor:pointer;margin:4px 4px 4px 0;display:inline-block;text-decoration:none}
+.btn:hover{background:var(--teal-ink);border-color:var(--teal-ink)}
+.btn.alt{background:transparent;color:var(--ink);border-color:#8AA6A1}
+.btn.alt:hover{border-color:var(--ink)}
+.btn.warn{background:var(--brick);border-color:var(--brick)}
+.btn[hidden]{display:none}
+:focus-visible{outline:3px solid var(--marigold);outline-offset:2px}
+.opt{display:block;width:100%;text-align:right;background:var(--surface);border:1px solid var(--line);border-inline-start:4px solid transparent;border-radius:4px;padding:12px 14px;margin:8px 0;font:inherit;font-size:17px;min-height:48px;cursor:pointer;color:var(--ink)}
+.opt:hover:not(:disabled){border-inline-start-color:var(--teal);background:var(--tint)}
+.opt:disabled{opacity:.45;cursor:default}
+input,select,textarea{font:inherit;font-size:16px;padding:9px 10px;border:1px solid #8AA6A1;border-radius:4px;background:#fff;color:var(--ink);max-width:100%}
+textarea{width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.muted{color:var(--muted);font-size:15px}
+.bar{height:8px;background:var(--line);border-radius:0;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--teal);width:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.stat{border-top:3px solid var(--teal);padding:8px 0 0}
+.stat b{display:block;font-size:26px;font-variant-numeric:tabular-nums;line-height:1.3}
+.alert{background:#FFF4DC;border-inline-start:4px solid var(--marigold);color:#4A3500;padding:10px 12px;border-radius:4px;margin:8px 0}
+.ok{color:var(--ok);font-weight:700}.bad{color:var(--brick);font-weight:700}
+table{width:100%;border-collapse:collapse}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:middle;font-size:15px}
+th{font-weight:700;border-bottom:2px solid var(--ink)}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:3px;padding:1px 8px;font-size:14px;color:var(--muted);margin:2px}
+.step{padding:7px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.hint{background:var(--tint);border-radius:4px;padding:10px 12px;margin:8px 0}
+details summary{cursor:pointer;font-weight:700;padding:4px 0}
+a{color:var(--teal-ink)}
+@media (max-width:480px){nav button{font-size:13px;padding:10px 2px}th,td{font-size:14px}.stat b{font-size:22px}}
+@media print{header,nav,.noprint{display:none!important}body{background:#fff;color:#000}.card{border:1px solid #999}main{max-width:none;padding:0}}
+</style>
+</head>
+<body>
+<header>
+  <h1>منصة رواق الانتظار الذكي</h1>
+  <small>متوسطة فاطمة بنت الخطاب</small><span class="saved" data-saved></span>
+  <nav id="nav"></nav>
+</header>
+<main id="app"></main>
+<datalist id="classList"></datalist>
+
+<script>
+// CORE-BEGIN
+// ===== منطق الرحلة والزمن (دوال نقية قابلة للاختبار) =====
+const LESSON_MIN = 45;
+const TEAMS = ['فريق القمة', 'فريق الإبداع'];
+const STATIONS = [
+  {key:'init',    name:'التهيئة', from:0,  to:10, interactions:4, bloom:'التذكر والفهم',    level:'تأسيسي / يسير', secs:150},
+  {key:'apply',   name:'التطبيق', from:10, to:25, interactions:6, bloom:'التطبيق',           level:'متوسط',         secs:150},
+  {key:'analyze', name:'التحليل', from:25, to:38, interactions:5, bloom:'التحليل',           level:'متقدم',         secs:156},
+  {key:'close',   name:'الختام',  from:38, to:45, interactions:3, bloom:'التقويم والإبداع', level:'تحدي نافس',     secs:140},
+];
+// المجالات والأهداف كما وردت في «خطة استثمار حصص الانتظار» (وزارة التعليم، إدارة التعليم بالقصيم)
+const DOMAINS = {
+  values:{name:'القيم والمواطنة الصالحة', goal:'بناء شخصية الطالبة وتعزيز الولاء والمواطنة الصالحة لتكون عضواً فاعلاً في بناء وطنها.', subjects:[]},
+  basics:{name:'المهارات الأساسية', goal:'تحسين نواتج التعلم لتجويد المخرجات التعليمية ومعالجة الضعف إن وجد، وتعزيز مجالات الاختبارات الوطنية والدولية.',
+    subjects:['الدراسات الإسلامية','العلوم الطبيعية','الصفوف الأولية','اللغة العربية','الرياضيات','التقنية الرقمية','اللغة الإنجليزية','التربية الفنية','العلوم الإدارية','العلوم الاجتماعية','العلوم المسلكية','البحث ومصادر المعلومات','المهارات الحياتية والتربية الأسرية']},
+  future:{name:'مهارات المستقبل المرتبطة بالمقررات الدراسية', goal:'تطوير مهارات الطالبات بما يتوافق مع برنامج تنمية القدرات البشرية (مهارات المستقبل).', subjects:[]},
+};
+
+// روابط خطة الاستثمار المرتبطة بكل مجال (من صفحات الملف: 2 و7 و8 و9 و10)
+const PLAN_OVERVIEW_LINK = {label:'صفحة المجالات في الخطة', url:'https://drive.google.com/file/d/1ojs-hLlg5QEvbHHPIjzQC79bfq2u4tIH/view?usp=sharing'};
+DOMAINS.values.links = [
+  {label:'الدليل الإجرائي لبرنامج التعزيز السلوكي', url:'https://drive.google.com/file/d/1bUBmcEIeHi-CR0jnd-Fno_mC3FWk_fHy/view?usp=sharing'},
+  {label:'دليل إطار القدرات البشرية', url:'https://drive.google.com/file/d/1ChPW_M5m9SXC9QBSJ4OyD8SaaQVGy6Xr/view?usp=sharing'},
+  {label:'دليل العمل التطوعي للمرحلة الثانوية', url:'https://drive.google.com/file/d/1Lr--4Y2OyL64qXollZwdAJzICV08-Dqc/view?usp=sharing'},
+];
+DOMAINS.basics.links = [
+  {label:'تعميم تعزيز المهارات', url:'https://drive.google.com/file/d/1vfj7DJ8pWCgxC6_VcHddryZMcPVIhIom/view?usp=sharing'},
+];
+// روابط مهارات المواد الدراسية (الصفحة 9): ترتيبها وفق مواقع المربعات في الصفحة
+DOMAINS.basics.subjectLinks = [
+  {name:'مهارات الدراسات الإسلامية', url:'https://drive.google.com/drive/folders/1ai8lmMjgn7ZS1MELYJfV87VlUmfovNtJ?usp=sharing'},
+  {name:'مهارات الصفوف الأولية الطفولة المبكرة', url:'https://drive.google.com/drive/folders/1T64G_eDQu2nwy2LYWTTCj_uKbc6VzphI?usp=sharing'},
+  {name:'مهارات العلوم الطبيعية', url:'https://drive.google.com/drive/folders/1l6iO35wOeoejHT3FJ1-uRuL9sgY9TuuU?usp=sharing'},
+  {name:'مهارات المهارات الحياتية والتربية الأسرية', url:'https://drive.google.com/drive/folders/1FVIydXcUSXEFLZRZMQZk7TeXbZ3tAI0H?usp=sharing'},
+  {name:'مهارات اللغة العربية', url:'https://drive.google.com/drive/folders/1X0l04lUX4qPtrgLqsb9vyEMNCi5EOgsI?usp=sharing'},
+  {name:'مهارات العلوم المسلكية', url:'https://drive.google.com/file/d/1Ks5tSbQEKtblQlnQPD-OroA5CNJda0xd/view?usp=sharing'},
+  {name:'مهارات البحث ومصادر المعلومات', url:'https://drive.google.com/file/d/1pt2lmgq_9GA611t3Ml7Ay6YhGRwfdbP7/view?usp=sharing'},
+  {name:'مهارات الرياضيات', url:'https://drive.google.com/drive/folders/13Sc5cQ7mcjgUEuYxcFeB3nnmLa_pd6sg?usp=sharing'},
+  {name:'مهارات اللغة الانجليزية', url:'https://drive.google.com/drive/folders/124_rBjQXCh0W5vfrZC3pD55bhtIWE13o?usp=sharing'},
+  {name:'مهارات التقنية الرقمية', url:'https://drive.google.com/drive/folders/17MjrLBJGsDZDgPcczA0Kqhiy8dq4Otdf?usp=sharing'},
+  {name:'مهارات العلوم الإدارية', url:'https://drive.google.com/drive/folders/1ajvpypBUAiPKUEqtLYA1cPEVvS9jJ_uq?usp=sharing'},
+  {name:'مهارات التربية الفنية', url:'https://drive.google.com/drive/folders/1_yY71rPD9cNdPjEhYm_VHB7xZkvSYd5Q?usp=sharing'},
+  {name:'مهارات العلوم الاجتماعية', url:'https://drive.google.com/drive/folders/1Sr09R2jQwmlP2XO800jbgVz-Plm7d0Tw?usp=sharing'},
+];
+DOMAINS.future.links = [
+  {label:'مهارات المستقبل', url:'https://drive.google.com/file/d/1VKR2HQlkFIJtdRp_nQHJKRH9RO_mcnDh/view?usp=sharing'},
+  {label:'دليل تفعيل الكتب الرقمية', url:'https://drive.google.com/file/d/1MNBBAAQPLz6bN4jqPloKCWFohzyboo0C/view?usp=sharing'},
+  {label:'محددات تطبيق أدوات المنصة', url:'https://drive.google.com/file/d/1aXNEgSdUzd3qHF4uzc0SPSJ6A1BWt0SV/view?usp=sharing'},
+  {label:'دليل المعلم في التعليم الإلكتروني', url:'https://drive.google.com/file/d/1i2cBxL4E60VZx9Zrbc8kpegzDVRip6jy/view?usp=sharing'},
+];
+function domainLinksHtml(){
+  return Object.entries(DOMAINS).map(([k, d]) => `<h3>${esc(d.name)}</h3><ul>
+    ${(d.links||[]).map(l => `<li><a href="${l.url}" target="_blank" rel="noopener">${esc(l.label)}</a></li>`).join('')}
+    ${(d.subjectLinks||[]).map(l => `<li><a href="${l.url}" target="_blank" rel="noopener">${esc(l.name)}</a></li>`).join('')}
+  </ul>`).join('') + `<p><a href="${PLAN_OVERVIEW_LINK.url}" target="_blank" rel="noopener">${esc(PLAN_OVERVIEW_LINK.label)}</a></p>`;
+}
+
+const PLAN_GOALS = [
+  'تعزيز قيم الولاء والانتماء والمواطنة الصالحة لدى الطالبات.',
+  'دعم التحصيل الدراسي للطالبات بما يسهم في تحسين نواتج التعلم.',
+  'معالجة أوجه الضعف والقصور في المكتسبات المعرفية والمهارات الأساسية.',
+  'تعزيز مهارات التفكير العليا لدى الطالبات.',
+  'نشر ثقافة التطوع في المدارس.',
+];
+
+// مكتبة نماذج المراجعات والتدريب (الإدارة العامة للتعليم بمنطقة جازان، 1444هـ) — الروابط كما وردت في الملف
+const NAFES_GRADES = {p3:'الصف الثالث ابتدائي', p6:'الصف السادس الابتدائي', m3:'الصف الثالث متوسط'};
+const NAFES_KIND_LABEL = {skills:'مهارات أساسية', achievement:'اختبار تحصيلي', mock:'نموذج اختبار محاكٍ', reference:'مرجع شامل'};
+// ربط نوع المصدر بالمحطة: المهارات تبدأ بالتهيئة، والاختبارات المحاكية بالتحليل، والمرجع الشامل بالختام (قابل للتعديل)
+const NAFES_KIND_STATION = {skills:'init', achievement:'apply', mock:'analyze', reference:'close'};
+const NAFES = [
+  {g:'p3', label:'المهارات الأساسية (القراءة والرياضيات)', kind:'skills', url:'https://drive.google.com/file/d/1qedEvoSk55oSkSJ8E8fMEKicuGvYPKAQ/view?usp=sharing'},
+  {g:'p3', label:'نموذج اختبار محاكي (قراءة)', kind:'mock', url:'https://drive.google.com/file/d/17T_DA_QD_DFoceSu9Bri7QpcL1aBdSiM/view?usp=sharing'},
+  {g:'p3', label:'نموذج اختبار محاكي (رياضيات)', kind:'mock', url:'https://drive.google.com/file/d/1bpTbXNFUKFbIeHBCPGipZmLJ9fL8I3nO/view?usp=sharing'},
+  {g:'p3', label:'نموذج اختبار محاكي (قراءة ورياضيات)', kind:'mock', url:'https://drive.google.com/file/d/151JETvvBxT0jvR50N9GScaIWOgvxckn-/view?usp=sharing'},
+  {g:'p3', label:'نماذج اختبارات تحصيلية (قراءة)', kind:'achievement', url:'https://drive.google.com/drive/folders/1paCR0Z-7K6uU4CCN6XoxQVmWsrcBRB4d?usp=sharing'},
+  {g:'p6', label:'المهارات الأساسية (قراءة)', kind:'skills', url:'https://drive.google.com/file/d/1rBG6shh1u3sA87YnDXVs1rJUyIc4HcHI/view?usp=sharing'},
+  {g:'p6', label:'المهارات الأساسية (رياضيات)', kind:'skills', url:'https://drive.google.com/file/d/1JBQHGXWfpH0cImjzCisXmlKlEUSUDeL2/view?usp=sharing'},
+  {g:'p6', label:'المهارات الأساسية (علوم)', kind:'skills', url:'https://drive.google.com/file/d/19cByqVQJMyW3gxSeb-sY0baq0qCYHRgK/view?usp=sharing'},
+  {g:'p6', label:'نموذج اختبار محاكٍ ورقي (رياضيات)', kind:'mock', url:'https://drive.google.com/drive/folders/1wXHnprineuYX6gzCPcoSY1UWKvUX-6qi?usp=sharing'},
+  {g:'p6', label:'نموذج اختبار محاكٍ إلكتروني (رياضيات)', kind:'mock', url:'https://drive.google.com/file/d/12mlLNhqXZct1hNr9l0bEh6SZLiDpEaXt/view?usp=sharing'},
+  {g:'p6', label:'نموذج اختبار محاكٍ إلكتروني (علوم)', kind:'mock', url:'https://drive.google.com/file/d/1V4tYPZWhCu6Vkv3l_N95eLb1hBb2T-Ce/view?usp=sharing'},
+  {g:'p6', label:'نموذج اختبار محاكٍ ورقي (قراءة)', kind:'mock', url:'https://drive.google.com/drive/folders/18FXxQLP8RJ458K-2-U7DDhP-xE3HQy-0?usp=sharing'},
+  {g:'p6', label:'نموذج اختبار محاكٍ ورقي (قراءة ورياضيات وعلوم)', kind:'mock', url:'https://drive.google.com/drive/folders/1R7LMs0BGY1rroGORsrqOsTMnZJwLWyAu?usp=sharing'},
+  {g:'p6', label:'مرجع شامل (قراءة)', kind:'reference', url:'https://drive.google.com/file/d/1AeA28R_kFw2BYd7wnh_0EyneQ0_XkME8/view?usp=sharing'},
+  {g:'m3', label:'المهارات الأساسية (رياضيات)', kind:'skills', url:'https://drive.google.com/file/d/1JBQHGXWfpH0cImjzCisXmlKlEUSUDeL2/view?usp=sharing'},
+  {g:'m3', label:'المهارات الأساسية (علوم)', kind:'skills', url:'https://drive.google.com/file/d/1s4p70IPnC5xSOixYqVU0fL1qWT-AefBR/view?usp=sharing'},
+  {g:'m3', label:'المهارات الأساسية (قراءة)', kind:'skills', url:'https://drive.google.com/file/d/1rBG6shh1u3sA87YnDXVs1rJUyIc4HcHI/view?usp=sharing'},
+  {g:'m3', label:'نموذج اختبار محاكٍ إلكتروني (رياضيات)', kind:'mock', url:'https://drive.google.com/file/d/12mlLNhqXZct1hNr9l0bEh6SZLiDpEaXt/view?usp=sharing'},
+  {g:'m3', label:'نموذج اختبار محاكٍ إلكتروني (علوم)', kind:'mock', url:'https://drive.google.com/file/d/1V4tYPZWhCu6Vkv3l_N95eLb1hBb2T-Ce/view?usp=sharing'},
+  {g:'m3', label:'نموذج اختبار محاكٍ ورقي (قراءة)', kind:'mock', url:'https://drive.google.com/drive/folders/1sFv9wXf3Ij1-XfowyQO3mBgpAl7L8YcL?usp=sharing'},
+  {g:'m3', label:'نموذج اختبار محاكٍ ورقي (قراءة ورياضيات وعلوم)', kind:'mock', url:'https://drive.google.com/file/d/1-ne-f0CWIhToxD44qOWMhtU3QClRFYQa/view?usp=sharing'},
+  {g:'m3', label:'مرجع شامل (قراءة)', kind:'reference', url:'https://drive.google.com/file/d/1AeA28R_kFw2BYd7wnh_0EyneQ0_XkME8/view?usp=sharing'}
+];
+function nafesFor(grade, stationKey){ return NAFES.filter(n => n.g === grade && NAFES_KIND_STATION[n.kind] === stationKey); }
+function nafesBlock(sess, stationKey){
+  if (!sess.grade) return '';
+  const items = nafesFor(sess.grade, stationKey);
+  if (!items.length) return '';
+  return `<div class="hint"><b>مصادر نافس لهذه المحطة:</b><ul>${items.map(i => `<li><a href="${i.url}" target="_blank" rel="noopener">${esc(i.label)}</a></li>`).join('')}</ul></div>`;
+}
+function nafesLibraryHtml(){
+  return Object.entries(NAFES_GRADES).map(([g, name]) => `<h3>${name}</h3><ul>${NAFES.filter(n => n.g === g).map(n =>
+    `<li><a href="${n.url}" target="_blank" rel="noopener">${esc(n.label)}</a> <span class="tag">${NAFES_KIND_LABEL[n.kind]}</span> <span class="tag">${stName(NAFES_KIND_STATION[n.kind])}</span></li>`).join('')}</ul>`).join('');
+}
+
+const PLAN_GENERAL_GOAL = 'الاستثمار الأمثل لليوم الدراسي بما يدعم تعلم الطالبات ويسهم في تحقيق الأهداف المنشودة.';
+
+const TYPE_LABEL = {mcq:'اختيار من متعدد', tf:'صح أم خطأ', fill:'أكمل الفراغ', order:'ترتيب الخطوات', brainstorm:'عصف ذهني وتساؤلات'};
+
+// بنك أسئلة تجريبي مبدئي (ليس من الكتب الرسمية، ويجب مراجعته قبل الاعتماد)
+const BANK = {
+  init: {
+    q: [
+      {type:'mcq', prompt:'ما عاصمة المملكة العربية السعودية؟', options:['جدة','الرياض','الدمام','مكة المكرمة'], answer:1, hint:'هي المدينة التي فيها مقر الحكومة.', explain:'الرياض هي العاصمة، وفيها مقر الحكومة.', skill:'معرفة وطنية'},
+      {type:'tf', prompt:'يتجمد الماء عند درجة 0 مئوية تقريباً.', answer:true, hint:'فكّري في الثلج.', explain:'صحيح، يتجمد الماء تقريباً عند الصفر المئوي.', skill:'علوم'},
+      {type:'fill', prompt:'ناتج 5 + 7 = ؟', accept:['12','١٢'], hint:'أضيفي 7 إلى 5.', explain:'5 + 7 = 12.', skill:'حساب'},
+      {type:'order', prompt:'رتّبي الأعداد من الأصغر إلى الأكبر.', items:['9','3','7'], answer:['3','7','9'], hint:'ابدئي بأصغر عدد.', explain:'الترتيب: 3 ثم 7 ثم 9.', skill:'مقارنة أعداد'},
+    ],
+    brainstorm: ['ماذا لو لم تتوفر المياه في مدرستنا يوماً؟ اكتبي ثلاث أفكار.'],
+  },
+  apply: {
+    q: [
+      {type:'mcq', prompt:'أي الكسرين أكبر: 3/4 أم 2/3؟', options:['2/3','3/4','متساويان','لا يمكن المقارنة'], answer:1, hint:'حوّلي الكسرين إلى عشرية تقريبية.', explain:'3/4 = 0.75 و2/3 ≈ 0.67.', skill:'مقارنة كسور'},
+      {type:'tf', prompt:'الشجرة تمتص ثاني أكسيد الكربون من الهواء.', answer:true, hint:'فكّري في البناء الضوئي.', explain:'صحيح، وهذا جزء من عملية البناء الضوئي.', skill:'علوم'},
+      {type:'fill', prompt:'12 × 4 = ؟', accept:['48','٤٨'], hint:'اضربي 12 في 4.', explain:'12 × 4 = 48.', skill:'ضرب'},
+      {type:'order', prompt:'رتّبي مراحل دورة الماء.', items:['الهطول','التبخر','التكاثف'], answer:['التبخر','التكاثف','الهطول'], hint:'ابدئي بتحوّل الماء إلى بخار.', explain:'التبخر ثم التكاثف ثم الهطول.', skill:'علوم'},
+      {type:'mcq', prompt:'ما المرحلة التي يتحول فيها بخار الماء إلى قطرات؟', options:['التبخر','التكاثف','التجمد','الهطول'], answer:1, hint:'هي عكس التبخر.', explain:'التكاثف يحوّل البخار إلى قطرات.', skill:'علوم'},
+    ],
+    brainstorm: ['بكم طريقة يمكن ترشيد استهلاك الكهرباء في البيت والمدرسة؟ اكتبي ثلاث طرق.'],
+  },
+  analyze: {
+    q: [
+      {type:'mcq', prompt:'ما الذي يميز شجرة القُرم؟', options:['تنمو في الصحراء الجافة فقط','تنمو في المياه المالحة الضحلة على السواحل','لا تحتاج إلى ماء إطلاقاً','تنمو في الجبال المرتفعة'], answer:1, hint:'فكّري في البيئة الساحلية.', explain:'شجر القُرم يتحمل الملوحة وينمو في المياه الساحلية الضحلة.', skill:'تحليل بيئي'},
+      {type:'tf', prompt:'إذا زاد عدد أعضاء الفريق دائماً فإن العمل ينتهي في وقت أقل.', answer:false, hint:'هل التنسيق وتقسيم المهام يتغيران بزيادة العدد؟', explain:'ليس دائماً؛ فالتنسيق وتقسيم المهام يؤثران في الوقت.', skill:'تفكير ناقد'},
+      {type:'fill', prompt:'ما ناتج 2 أس 5؟', accept:['32','٣٢'], hint:'اضربي 2 في نفسه خمس مرات.', explain:'2 × 2 × 2 × 2 × 2 = 32.', skill:'أسس'},
+      {type:'order', prompt:'رتّبي خطوات التفكير العلمي المبسط.', items:['تحقق','اقرأ','عمّم','استنتج'], answer:['اقرأ','استنتج','تحقق','عمّم'], hint:'تبدأ الخطوة الأولى بالقراءة والملاحظة.', explain:'اقرأ، ثم استنتج، ثم تحقق، ثم عمّم.', skill:'تفكير علمي'},
+    ],
+    brainstorm: ['ما البدائل الممكنة إذا فقد الفريق الأداة الأساسية؟ اكتبي ثلاث بدائل، وما الدليل على أفضلها؟'],
+  },
+  close: {
+    q: [
+      {type:'mcq', prompt:'أي عبارة تمثل قيمة الأمانة؟', options:['أخذ ما ليس لي دون علم صاحبه','أداء الحق وحفظ ما أؤتمن عليه','تأجيل الواجب دائماً','إخفاء الخطأ عن المعلم'], answer:1, hint:'الأمانة تعني الوفاء بما أُسند إليك.', explain:'الأمانة أداء الحق وحفظ ما أُؤتمن عليه.', skill:'قيم'},
+      {type:'tf', prompt:'العدد 15 يقبل القسمة على 3 وعلى 5.', answer:true, hint:'اقسمي 15 على كل عدد.', explain:'15 ÷ 3 = 5 و15 ÷ 5 = 3.', skill:'قابلية القسمة'},
+      {type:'fill', prompt:'ما العدد التالي في المتتالية 2، 4، 8، 16؟', accept:['32','٣٢'], hint:'كل عدد يساوي ضعف السابق.', explain:'كل حد هو ضعف الحد السابق، فالتالي 32.', skill:'أنماط'},
+      {type:'order', prompt:'رتّبي خطوات حل مشكلة في مجتمعك.', items:['أقيّم','أعدّ','أطوّر','انفّذ'], answer:['أعدّ','انفّذ','أقيّم','أطوّر'], hint:'لا يمكن التقييم قبل التنفيذ.', explain:'أعدّ الخطة، ثم أنفّذها، ثم أقيّمها، ثم أطوّرها.', skill:'تخطيط'},
+    ],
+    brainstorm: ['اطرحي سؤالاً يبدأ بـ«كيف نعرف؟» حول حماية البيئة، ثم اكتبي دليلاً يمكن جمعه.'],
+  },
+};
+
+function stationIndexAtMinute(m){
+  if (m < 0) return 0;
+  for (let i = 0; i < STATIONS.length; i++) if (m < STATIONS[i].to) return i;
+  return STATIONS.length - 1;
+}
+
+function normalizeAr(s){
+  return String(s).trim()
+    .replace(/[ً-ْ]/g,'')
+    .replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي')
+    .replace(/\s+/g,' ').toLowerCase();
+}
+
+function buildStages(startIdx){
+  const out = []; let n = 0;
+  for (let si = startIdx; si < STATIONS.length; si++){
+    const st = STATIONS[si], pool = BANK[st.key];
+    let qi = 0, bi = 0;
+    for (let i = 0; i < st.interactions; i++){
+      const last = i === st.interactions - 1;
+      const base = {id:'s' + (++n), station:st.key, stationIdx:si, bloom:st.bloom, level:st.level, status:'pending', used_hint:false};
+      if (last){
+        out.push({...base, type:'brainstorm', prompt:pool.brainstorm[bi++ % pool.brainstorm.length], target:3, ideas:[]});
+      } else {
+        const item = structuredClone(pool.q[qi++ % pool.q.length]);
+        out.push({...base, ...item, picked:[]});
+      }
+    }
+  }
+  return out;
+}
+
+function newRun(startIdx, teamOn){
+  return {
+    startIdx, stages: buildStages(startIdx), score: 0, streak: 0, transitions: [],
+    status: 'active', closedNote: '', correctN: 0, wrongN: 0,
+    teams: {on: !!teamOn, score: {[TEAMS[0]]: 0, [TEAMS[1]]: 0}, turn: 0},
+  };
+}
+
+function currentStage(run){ return run.stages.find(s => s.status === 'pending') || null; }
+function answeredCount(run){ return run.stages.filter(s => ['correct','wrong','done'].includes(s.status)).length; }
+
+function checkAnswer(stage, given){
+  if (stage.type === 'mcq' || stage.type === 'tf') return given === stage.answer;
+  if (stage.type === 'fill') return stage.accept.some(a => normalizeAr(a) === normalizeAr(given));
+  if (stage.type === 'order') return Array.isArray(given) && given.length === stage.answer.length && given.every((x, i) => x === stage.answer[i]);
+  return false;
+}
+
+// يسجّل الإجابة ويحسب النقاط: 10 للصحيح، 5 مع التلميح، و10 إضافية كل ثلاث إجابات صحيحة متتالية
+function gradeAnswer(run, stage, given){
+  const ok = checkAnswer(stage, given);
+  let points = 0, bonus = 0;
+  if (ok){
+    points = stage.used_hint ? 5 : 10;
+    run.streak += 1;
+    if (run.streak % 3 === 0) bonus = 10;
+    run.correctN += 1;
+  } else {
+    run.streak = 0;
+    run.wrongN += 1;
+  }
+  stage.status = ok ? 'correct' : 'wrong';
+  stage.given = given;
+  const gained = points + bonus;
+  run.score += gained;
+  if (run.teams.on){
+    run.teams.score[TEAMS[run.teams.turn]] += gained;
+    run.teams.turn = 1 - run.teams.turn;
+  }
+  if (!currentStage(run)) run.status = 'finished';
+  return {correct: ok, points, bonus};
+}
+
+function completeBrainstorm(run, stage){
+  stage.status = 'done';
+  if (run.teams.on) run.teams.turn = 1 - run.teams.turn;
+  if (!currentStage(run)) run.status = 'finished';
+}
+
+// انتقال إلى محطة الوقت: للأمام فقط، ولا يمس الإجابات المفحوصة
+function transitionToTimeStation(run, minute){
+  if (run.status !== 'active') return null;
+  const cur = currentStage(run);
+  if (!cur) return null;
+  const target = stationIndexAtMinute(minute);
+  if (target <= cur.stationIdx) return null;
+  const firstIdx = run.stages.findIndex(s => s.stationIdx === target);
+  if (firstIdx < 0) return null;
+  const pointer = run.stages.indexOf(cur);
+  let skipped = 0;
+  for (let i = pointer; i < firstIdx; i++){
+    if (run.stages[i].status === 'pending'){ run.stages[i].status = 'skipped'; skipped++; }
+  }
+  const rec = {
+    from: STATIONS[cur.stationIdx].key, to: STATIONS[target].key, bloom: STATIONS[target].bloom,
+    at: minute, answered: answeredCount(run), correct: run.correctN, skipped,
+  };
+  run.transitions.push(rec);
+  return rec;
+}
+
+function closeRunState(run){
+  const ans = answeredCount(run);
+  run.status = 'closed';
+  run.closedNote = `أُنهي قبل اكتماله: ${ans} من ${run.stages.length} مراحل`;
+}
+
+function starsFor(run){
+  const g = run.stages.filter(s => s.type !== 'brainstorm');
+  const c = g.filter(s => s.status === 'correct').length;
+  if (!g.length) return 0;
+  if (c === g.length) return 3;
+  if (c / g.length >= 0.6) return 2;
+  if (c > 0) return 1;
+  return 0;
+}
+
+function summarize(run){
+  const g = run.stages.filter(s => s.type !== 'brainstorm');
+  const correct = g.filter(s => s.status === 'correct').length;
+  const wrong = g.filter(s => s.status === 'wrong').length;
+  const skipped = run.stages.filter(s => s.status === 'skipped').length;
+  let winner = null;
+  if (run.teams.on){
+    const [a, b] = TEAMS.map(t => run.teams.score[t]);
+    winner = a === b ? 'تعادل' : (a > b ? TEAMS[0] : TEAMS[1]);
+  }
+  return {total: run.stages.length, graded: g.length, correct, wrong, skipped,
+    answered: answeredCount(run), points: run.score, stars: starsFor(run),
+    teams: run.teams.on ? run.teams.score : null, winner};
+}
+
+function waPhone(p){
+  let d = String(p).replace(/\D/g,'');
+  if (d.startsWith('00')) d = d.slice(2);
+  if (d.startsWith('0')) d = '966' + d.slice(1);
+  return d;
+}
+
+function elapsedSec(timer, now = Date.now()){
+  return Math.floor((timer.acc + (timer.running ? now - timer.startedAt : 0)) / 1000);
+}
+
+function dayKey(d = new Date()){
+  const z = n => String(n).padStart(2,'0');
+  return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`;
+}
+// الأسبوع من الأحد إلى السبت
+function weekStartKey(d = new Date()){
+  const x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  x.setDate(x.getDate() - x.getDay());
+  return dayKey(x);
+}
+function inRange(dateKey, filter, now = new Date()){
+  if (filter === 'all') return true;
+  if (filter === 'today') return dateKey === dayKey(now);
+  if (filter === 'week') return dateKey >= weekStartKey(now) && dateKey <= dayKey(now);
+  if (filter === 'month') return dateKey.slice(0,7) === dayKey(now).slice(0,7);
+  return true;
+}
+// CORE-END
+
+// ===== الحالة والتخزين =====
+const KEY = 'rawaq.v1';
+const PERIODS = [
+  {n:1,start:'07:00',end:'07:45'},{n:2,start:'07:45',end:'08:30'},{n:3,start:'08:30',end:'09:15'},
+  {n:4,start:'09:40',end:'10:25'},{n:5,start:'10:25',end:'11:10'},{n:6,start:'11:10',end:'11:55'},{n:7,start:'11:55',end:'12:40'},
+];
+const DEFAULT_ACTIVITIES = [
+  {id:'a1', title:'مغامرة حكاية وطن', subject:'وطني وبيئتي', domain:'values', type:'مغامرة', desc:'رحلة قصيرة في قيم الانتماء والعمل الجماعي.'},
+  {id:'a2', title:'تحدي الرياضيات السريع', subject:'الرياضيات', domain:'basics', type:'تحدٍ سريع', desc:'مراجعة العمليات الحسابية وحل المسائل.'},
+  {id:'a3', title:'عصف: ماذا لو؟', subject:'مهارات التفكير العليا', domain:'future', type:'عصف ذهني', desc:'توليد أفكار وأسئلة مفتوحة.'},
+];
+const DEFAULT_STATE = {
+  settings: {teacher:'عذاء الحارثي', supervisor:'أمنة الرشيدي', deputy:'مريم القحطاني', school:'متوسطة فاطمة بنت الخطاب',
+    phone:'0500981357', email:'a.111.2009@hotmail.com', classes:['أول متوسط /1','أول متوسط /2','ثاني متوسط /1','ثالث متوسط /1']},
+  activities: DEFAULT_ACTIVITIES,
+  schedule: [1,2,3,4,5,6,7].map(n => ({n, className:'', activityId:'a1'})),
+  archive: [], evidence: [], steps: [], sessions: [], quiet: {},
+  currentSessionId: null,
+  timer: {running:false, startedAt:0, acc:0},
+};
+let S = load();
+let page = 'schedule', view = null, viewId = null, feedback = null;
+const ui = {evFilter:'all'};
+
+function load(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if (raw) return {...structuredClone(DEFAULT_STATE), ...JSON.parse(raw)};
+  }catch(e){}
+  return structuredClone(DEFAULT_STATE);
+}
+function persist(){
+  try{
+    localStorage.setItem(KEY, JSON.stringify(S));
+    document.querySelectorAll('[data-saved]').forEach(e => e.textContent = 'محفوظ ' + new Date().toLocaleTimeString('ar-SA'));
+  }catch(e){ alert('تعذر الحفظ: مساحة التخزين في المتصفح ممتلئة. صدّري نسخة احتياطية من صفحة الجدول.'); }
+}
+// وضع الشاشة الصفية: يخفي بيانات الاتصال بالمعلمة (?screen=1)
+const SCREEN = new URLSearchParams(location.search).get('screen') === '1';
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Math.random().toString(36).slice(2,10) + Date.now().toString(36);
+const mmss = s => `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+const getVal = id => (document.getElementById(id)?.value ?? '');
+const currentSession = () => S.sessions.find(s => s.id === S.currentSessionId) || null;
+const activeRun = () => currentSession()?.run || null;
+const currentMinute = () => Math.floor(elapsedSec(S.timer) / 60);
+const actTitle = id => S.activities.find(a => a.id === id)?.title || 'غير محدد';
+const actDomain = id => DOMAINS[S.activities.find(a => a.id === id)?.domain]?.name || '';
+const stName = k => STATIONS.find(s => s.key === k)?.name || k;
+
+function step(sess, text){
+  S.steps.push({at: Date.now(), date: dayKey(), sessionId: sess?.id || null, lesson: sess?.period ?? null, text});
+  if (S.steps.length > 2000) S.steps = S.steps.slice(-2000);
+}
+
+function addEvidence(sess, run, reason, note = ''){
+  const sm = summarize(run);
+  S.evidence.push({
+    id: uid(), kind: 'تلقائي', reason, date: dayKey(), sessionId: sess.id,
+    lesson: sess.period, className: sess.className, teacher: S.settings.teacher,
+    activity: actTitle(sess.activityId), domain: actDomain(sess.activityId),
+    result: `${sm.correct} صحيح، ${sm.wrong} خاطئ، ${sm.skipped} متجاوز من ${sm.total} مرحلة`,
+    points: sm.points, stars: sm.stars, note, createdAt: Date.now(),
+  });
+}
+
+// ===== البيانات الأولية للعرض =====
+function renderNav(){
+  const tabs = [['schedule','جدول الحصص'],['activities','الأنشطة ونافس'],['lab','المختبر'],['evidence','الشواهد والتقارير']];
+  $('#nav').innerHTML = tabs.map(([k,l]) =>
+    `<button class="${page===k && !view ? 'on':''}" data-act="go" data-page="${k}">${l}</button>`).join('');
+  $('#classList').innerHTML = S.settings.classes.map(c => `<option value="${esc(c)}">`).join('');
+}
+
+function render(){
+  renderNav();
+  const app = $('#app');
+  if (view === 'journey') app.innerHTML = journeyView();
+  else if (view === 'info') app.innerHTML = infoView(S.sessions.find(s => s.id === viewId));
+  else app.innerHTML = ({schedule: scheduleView, activities: activitiesView, lab: labView, evidence: evidenceView})[page]();
+  tickBits();
+}
+
+// ===== الجدول والمؤقت =====
+function scheduleView(){
+  const sess = currentSession();
+  const rows = S.schedule.map(r => {
+    const p = PERIODS[r.n-1];
+    return `<tr>
+      <td>${r.n}</td><td>${p.start}–${p.end}</td>
+      <td><input list="classList" value="${esc(r.className)}" data-sched="${r.n}" data-field="className" placeholder="الفصل" style="width:150px"></td>
+      <td><select data-sched="${r.n}" data-field="activityId">${S.activities.map(a => `<option value="${a.id}" ${a.id===r.activityId?'selected':''}>${esc(a.title)}</option>`).join('')}</select></td>
+      <td><button class="btn" data-act="startLesson" data-n="${r.n}">بدء الحصة</button></td>
+    </tr>`;
+  }).join('');
+  const label = sess ? `الحصة ${sess.period ?? '—'} · ${esc(sess.className || 'بدون فصل')} · ${esc(actTitle(sess.activityId))}` : 'لم تُبدأ حصة بعد';
+  return `
+  <div class="card">
+    <h2>الحصة الحالية</h2>
+    <p class="muted">${label}</p>
+    <div class="grid">
+      <div class="stat">المنقضي<b data-clock>00:00</b></div>
+      <div class="stat">المتبقي<b data-left>45:00</b></div>
+      <div class="stat">المحطة الآن<b data-stnow>—</b></div>
+    </div>
+    <div class="bar" style="margin:10px 0"><i data-bar></i></div>
+    <div class="row">
+      <button class="btn" data-act="timerToggle">تشغيل / إيقاف</button>
+      <button class="btn alt" data-act="timerReset">إعادة ضبط</button>
+      ${sess ? `<button class="btn alt" data-act="openInfo" data-sid="${sess.id}">إنفوجرافيك الحصة</button>` : ''}
+    </div>
+    <p class="muted">المؤقت والجلسة الجارية محليان لهذا الجهاز ولا يُزامنان مع جهاز آخر.</p>
+  </div>
+  <div class="card">
+    <h2>جدول اليوم</h2>
+    <div style="overflow-x:auto"><table>
+      <tr><th>الحصة</th><th>الوقت</th><th>الفصل</th><th>النشاط</th><th></th></tr>
+      ${rows}
+    </table></div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn" data-act="archiveDay">حفظ وأرشفة جدول اليوم</button>
+      <span class="muted">الأرشيف: ${S.archive.length} يوم محفوظ</span>
+    </div>
+  </div>
+  ${SCREEN ? '' : `<details class="card"><summary><b>إعدادات المعلمة</b></summary>
+    <p class="muted">تُعرض البيانات أدناه في صفحات المعلمة والمطبوعات فقط، ولا تظهر في أي شاشة للطالبات.</p>
+    <div class="grid">
+      ${settingInput('teacher','اسم المعلمة')}
+      ${settingInput('supervisor','المديرة والإشراف')}
+      ${settingInput('deputy','وكيلة الشؤون المدرسية')}
+      ${settingInput('school','المدرسة')}
+      ${settingInput('phone','جوال المعلمة (تجريبي)')}
+      ${settingInput('email','البريد الرسمي (تجريبي)')}
+    </div>
+    <div class="row" style="margin:8px 0"><button class="btn" data-act="exportBackup">تصدير نسخة احتياطية (JSON)</button>
+    <label class="btn alt">استيراد نسخة احتياطية<input type="file" accept="application/json" data-import="1" hidden></label></div>
+    <label class="muted">الفصول المقترحة (افصلي بينها بفاصلة)</label>
+    <textarea data-set="classes" data-list="1" rows="2">${esc(S.settings.classes.join('، '))}</textarea>
+  </details>`}`;
+}
+function settingInput(key, label){
+  return `<label class="muted">${label}<input value="${esc(S.settings[key])}" data-set="${key}" style="width:100%"></label>`;
+}
+
+function tickBits(){
+  const sec = elapsedSec(S.timer);
+  const left = Math.max(0, LESSON_MIN*60 - sec);
+  const minute = Math.floor(sec/60);
+  document.querySelectorAll('[data-clock]').forEach(e => e.textContent = mmss(sec));
+  document.querySelectorAll('[data-left]').forEach(e => e.textContent = mmss(left));
+  document.querySelectorAll('[data-bar]').forEach(e => e.style.width = Math.min(100, sec/(LESSON_MIN*60)*100) + '%');
+  document.querySelectorAll('[data-stnow]').forEach(e => e.textContent = STATIONS[stationIndexAtMinute(minute)].name);
+  const run = activeRun();
+  const cur = run ? currentStage(run) : null;
+  const need = !!(cur && run.status === 'active' && stationIndexAtMinute(minute) > cur.stationIdx);
+  document.querySelectorAll('[data-jumpbox]').forEach(e => e.hidden = !need);
+}
+
+// ===== الأنشطة =====
+function activitiesView(){
+  const sess = currentSession();
+  const run = sess?.run;
+  const head = sess
+    ? `الحصة ${sess.period ?? '—'} · ${esc(sess.className || 'بدون فصل')} — النشاط المختار: <b>${esc(actTitle(sess.activityId))}</b>`
+    : '<span class="alert" style="display:block">ابدئي الحصة من «جدول الحصص» أولاً، ثم اختاري النشاط هنا.</span>';
+  const cards = S.activities.map(a => `
+    <div class="card">
+      <h3>${esc(a.title)}</h3>
+      <div class="row"><span class="tag">${esc(a.type)}</span><span class="tag">${esc(a.subject)}</span><span class="tag">${esc(DOMAINS[a.domain]?.name || a.domain)}</span></div>
+      <p class="muted">${esc(a.desc)}</p>
+      ${sess ? `<button class="btn alt" data-act="pickActivity" data-id="${a.id}">اختيار هذا النشاط للحصة</button>` : ''}
+    </div>`).join('');
+  let journeyBox = '';
+  if (sess && sess.activityId){
+    if (run && run.status === 'active'){
+      journeyBox = `<div class="card"><h2>رحلة المحطات جارية</h2><button class="btn" data-act="goJourney">متابعة الرحلة</button></div>`;
+    } else {
+      journeyBox = `<div class="card">
+        <h2>رحلة المحطات على زمن الحصة</h2>
+        <p class="muted">تتصل المراحل من المحطة المختارة حتى نهاية الحصة. المحطة الكاملة تنتج 18 مرحلة، والبدء من التحليل ينتج 8 مراحل.</p>
+        <div class="row">
+          <label>ابدئي من المحطة:
+            <select id="startSt">${STATIONS.map((s,i) => `<option value="${i}" ${i===stationIndexAtMinute(currentMinute())?'selected':''}>${s.name} (${s.level})</option>`).join('')}</select>
+          </label>
+        </div>
+        <div class="row"><label>الصف لمصادر نافس: <select id="gradeSel"><option value="">—</option>${Object.entries(NAFES_GRADES).map(([k,v]) => `<option value="${k}">${v}</option>`).join('')}</select></label></div>
+        <div style="margin:8px 0"><label class="muted">الدرس المرفوع على «منصة مدرستي» (اختياري، تمهيد للدرس الأساسي):</label>
+          <input id="madrasati" style="width:100%" placeholder="مثال: الوحدة 2 - الدرس 3"></div>
+        <button class="btn" data-act="startJourney" data-team="0">ابدئي رحلة المحطات</button>
+        <button class="btn" data-act="startJourney" data-team="1">رحلة المحطات بفريقين</button>
+      </div>`;
+    }
+  }
+  return `
+  <div class="card"><h2>الحصة الحالية</h2><p>${head}</p></div>
+  ${journeyBox}
+  <div class="card"><h2>مكتبة نافس</h2>
+    ${nafesLibraryHtml()}<p class="muted">المصدر: مكتبة نماذج المراجعات والتدريب، الإدارة العامة للتعليم بمنطقة جازان، 1444هـ. الأسئلة داخل المنصة (البنك التجريبي) ليست من نماذج الوزارة.</p>
+  </div>
+  <div class="card"><h2>روابط المجالات من خطة الاستثمار</h2>${domainLinksHtml()}</div>
+  <h2>بنك الأنشطة</h2>${cards}
+  <div class="card"><h2>إضافة نشاط</h2>
+    <div class="grid">
+      <input id="nTitle" placeholder="عنوان النشاط">
+      <input id="nSubject" placeholder="المادة">
+      <input id="nType" placeholder="النوع (مغامرة، تحدٍ...)">
+      <select id="nDomain">${Object.entries(DOMAINS).map(([k,d]) => `<option value="${k}">${d.name}</option>`).join('')}</select>
+    </div>
+    <textarea id="nDesc" rows="2" placeholder="وصف مختصر" style="margin-top:8px"></textarea>
+    <button class="btn" data-act="addActivity">إضافة النشاط</button>
+    <p class="muted">ملاحظة: المراحل الخمس المخصصة لكل نشاط غير مفعّلة في هذا الإصدار، وتستخدم الرحلة البنك التجريبي.</p>
+  </div>`;
+}
+
+// ===== رحلة المحطات =====
+function journeyView(){
+  const sess = currentSession();
+  const run = sess?.run;
+  if (!run) return `<div class="card">لا توجد رحلة جارية. ابدئي الحصة ثم اختاري النشاط.</div><button class="btn" data-act="go" data-page="activities">إلى الأنشطة</button>`;
+  const sm = summarize(run);
+  const pct = Math.round(sm.answered / sm.total * 100);
+  const stationsHtml = STATIONS.map((s,i) => {
+    const sts = run.stages.filter(x => x.station === s.key);
+    if (!sts.length) return `<span class="tag muted">${s.name}: لم تُعرض</span>`;
+    const done = sts.filter(x => ['correct','wrong','done'].includes(x.status)).length;
+    const sk = sts.filter(x => x.status === 'skipped').length;
+    return `<span class="tag">${s.name}: ${done}/${sts.length}${sk ? ` (متجاوز ${sk})` : ''}</span>`;
+  }).join('');
+  const fb = feedback ? feedbackHtml(feedback) : '';
+  const jumpBox = `<div class="alert" data-jumpbox hidden>
+      الوقت تجاوز المحطة المعروضة. <button class="btn" data-act="timeJump">انتقال إلى محطة الوقت</button>
+      <div class="muted">الانتقال للأمام فقط؛ الإجابات المحفوظة لا تتغير.</div></div>`;
+  let body;
+  if (run.status !== 'active'){
+    body = `<div class="card">
+      <h2>${run.status === 'finished' ? 'اكتملت الرحلة' : esc(run.closedNote)}</h2>
+      <div class="grid">
+        <div class="stat">النقاط<b>${sm.points}</b></div>
+        <div class="stat">النجوم<b>${'★'.repeat(sm.stars)}${'☆'.repeat(3-sm.stars)}</b></div>
+        <div class="stat">صحيح<b>${sm.correct}</b></div>
+        <div class="stat">خاطئ<b>${sm.wrong}</b></div>
+        <div class="stat">متجاوز<b>${sm.skipped}</b></div>
+      </div>
+      ${sm.teams ? `<p>${TEAMS.map(t => `${t}: ${sm.teams[t]}`).join(' · ')} — ${sm.winner === 'تعادل' ? 'تعادل' : 'الفائز: ' + sm.winner}</p>` : ''}
+      <button class="btn" data-act="openInfo" data-sid="${sess.id}">عرض إنفوجرافيك الحصة</button>
+      <button class="btn alt" data-act="go" data-page="activities">العودة للأنشطة</button>
+    </div>`;
+  } else {
+    const st = currentStage(run);
+    const idx = run.stages.indexOf(st);
+    const secs = STATIONS.find(s => s.key === st.station).secs;
+    const bodyCtl = controlsFor(st);
+    body = `<div class="card">
+      <div class="row"><span class="tag">المرحلة ${idx+1} من ${run.stages.length}</span>
+        <span class="tag">${esc(stName(st.station))}</span><span class="tag">بلوم: ${esc(st.bloom)}</span>
+        <span class="tag">${esc(st.level)}</span><span class="tag">الزمن المقترح: نحو ${secs} ثانية</span></div>
+      <h2 style="margin-top:10px">${esc(st.prompt)}</h2>
+      <p class="muted">${TYPE_LABEL[st.type]}</p>
+      ${bodyCtl}
+      ${nafesBlock(sess, st.station)}
+    </div>`;
+  }
+  return `
+    <div class="card">
+      <div class="row"><b>رحلة المحطات</b><span class="tag">${esc(actTitle(sess.activityId))}</span>
+        <span class="tag">الحصة ${sess.period ?? '—'}</span><span class="tag">النقاط: ${sm.points}</span>
+        ${run.teams.on ? TEAMS.map(t => `<span class="tag">${t}: ${run.teams.score[t]}</span>`).join('') : ''}</div>
+      <div class="bar" style="margin:8px 0"><i style="width:${pct}%"></i></div>
+      <div>${stationsHtml}</div>
+      <p class="muted">الوقت الحالي: <span data-clock>00:00</span> · المحطة: <span data-stnow></span></p>
+    </div>
+    ${jumpBox}
+    ${sess.grade ? '' : '<p class="muted">لم يُحدَّد الصف، لذلك لا تظهر مصادر نافس.</p>'}
+    ${fb}
+    ${body}
+    ${run.status === 'active' ? `<div class="row"><button class="btn warn" data-act="closeRun">إنهاء النشاط الآن</button></div>` : ''}`;
+}
+
+function controlsFor(st){
+  if (st.type === 'mcq') return st.options.map((o,i) => `<button class="opt" data-act="answer" data-v="${i}">${esc(o)}</button>`).join('') + hintBtn(st);
+  if (st.type === 'tf') return `<button class="opt" data-act="answer" data-v="true">صحيح</button><button class="opt" data-act="answer" data-v="false">خطأ</button>` + hintBtn(st);
+  if (st.type === 'fill') return `<div class="row"><input id="fillIn" placeholder="اكتبي الإجابة"><button class="btn" data-act="answer" data-v="fill">تحقق</button></div>` + hintBtn(st);
+  if (st.type === 'order'){
+    const picked = st.picked.length ? st.picked.join(' ← ') : 'لم تُختر بعد';
+    return `<p>الترتيب الحالي: <b>${esc(picked)}</b></p>
+      ${st.items.map((it,i) => `<button class="opt" data-act="pick" data-v="${i}" ${st.picked.includes(it)?'disabled':''}>${esc(it)}</button>`).join('')}
+      <div class="row"><button class="btn alt" data-act="unpick">تراجع</button><button class="btn" data-act="answer" data-v="order">تحقق من الترتيب</button></div>` + hintBtn(st);
+  }
+  if (st.type === 'brainstorm'){
+    return `<p class="muted">لا توجد إجابة واحدة صحيحة. الهدف ${st.target} أفكار، ولا يُحتسب هذا السؤال خطأً.</p>
+      <ol>${st.ideas.map(i => `<li>${esc(i)}</li>`).join('')}</ol>
+      <div class="row"><input id="ideaIn" placeholder="فكرة جديدة"><button class="btn" data-act="idea">فكرة جديدة</button>
+      <button class="btn alt" data-act="brainDone">أنهينا العصف الذهني</button></div>`;
+  }
+  return '';
+}
+function hintBtn(st){
+  const h = st.used_hint ? `<div class="hint">تلميح: ${esc(st.hint)}</div>` : '';
+  return `<div class="row" style="margin-top:6px"><button class="btn alt" data-act="hint">تلميح (يقلل النقاط إلى النصف)</button></div>${h}`;
+}
+function feedbackHtml(f){
+  if (f.jump) return `<div class="alert">انتقال إلى ${esc(stName(f.jump.to))} عند الدقيقة ${f.jump.at}. تُعلّم المراحل غير المجابة بـ«تُجاوزت لضيق الوقت».</div>`;
+  if (f.brain) return `<div class="hint">أُنهي العصف الذهني.</div>`;
+  return `<div class="${f.ok ? 'ok':'bad'}">${f.ok ? 'إجابة صحيحة' : 'إجابة غير صحيحة'} ${f.points ? `(+${f.points})` : ''} ${f.bonus ? `· تحدي السلسلة +${f.bonus}` : ''}</div>
+    <div class="muted">${f.ok ? '' : 'الإجابة الصحيحة: ' + esc(f.correct)} ${esc(f.explain)}</div>`;
+}
+function showAnswer(st){
+  if (st.type === 'mcq') return st.options[st.answer];
+  if (st.type === 'tf') return st.answer ? 'صحيح' : 'خطأ';
+  if (st.type === 'fill') return st.accept[0];
+  if (st.type === 'order') return st.answer.join(' ← ');
+  return '';
+}
+
+// ===== الشواهد والتقارير =====
+function evidenceView(){
+  const f = ui.evFilter;
+  const list = S.evidence.filter(e => inRange(e.date, f)).sort((a,b) => b.createdAt - a.createdAt);
+  const sessInRange = S.sessions.filter(s => inRange(s.date, f));
+  const typeCount = {};
+  S.activities.forEach(a => typeCount[a.type] = 0);
+  sessInRange.forEach(s => { const t = S.activities.find(a => a.id === s.activityId)?.type; if (t) typeCount[t] = (typeCount[t]||0)+1; });
+  const quiet = Object.entries(S.quiet).filter(([d]) => inRange(d, f)).reduce((a,[,v]) => a+v, 0);
+  const rows = list.map(e => `<tr>
+    <td>${esc(e.date)}</td><td>${e.lesson ?? '—'}</td><td>${esc(e.className)}</td><td>${esc(e.activity)}</td>
+    <td>${esc(e.result)}${e.note ? `<div class="muted">${esc(e.note)}</div>` : ''}</td>
+    <td>${'★'.repeat(e.stars||0)}</td>
+    <td>${e.sessionId ? `<button class="btn alt" data-act="openInfo" data-sid="${e.sessionId}">إنفوجرافيك</button>` : ''}
+    <button class="btn warn" data-act="delEv" data-id="${e.id}">حذف</button></td></tr>`).join('');
+  return `
+  <div class="card"><div class="row">
+    <label>المدى: <select data-evf="1">
+      ${[['all','الكل'],['today','اليوم'],['week','هذا الأسبوع (الأحد–السبت)'],['month','هذا الشهر']].map(([k,l]) => `<option value="${k}" ${k===f?'selected':''}>${l}</option>`).join('')}
+    </select></label>
+    <button class="btn alt" data-act="print">طباعة / حفظ PDF</button>
+    <button class="btn alt" data-act="exportEv">تصدير الشواهد CSV</button>
+    <button class="btn alt" data-act="exportArch">تصدير الأرشيف CSV</button>
+  </div></div>
+  <div class="card"><h2>إنفوجرافيك المنصة</h2>
+    <div class="grid">
+      <div class="stat">الحصص<b>${sessInRange.length}</b></div>
+      <div class="stat">الشواهد<b>${list.length}</b></div>
+      <div class="stat">الجداول المؤرشفة<b>${S.archive.filter(a => inRange(a.date,f)).length}</b></div>
+      <div class="stat">نقاط الهدوء<b>${quiet}</b></div>
+    </div>
+    <h3>المجالات المستهدفة وما نُفّذ فيها</h3>
+    ${Object.entries(DOMAINS).map(([k,d]) => { const c = sessInRange.filter(s => S.activities.find(a => a.id === s.activityId)?.domain === k).length; return `<div class="row"><span style="width:160px">${esc(d.name)}</span><span>${c} حصة</span></div>`; }).join('')}
+    <h3>أهداف خطة استثمار حصص الانتظار</h3>
+    <p class="muted">${esc(PLAN_GENERAL_GOAL)}</p>
+    <ol>${PLAN_GOALS.map(g => `<li>${esc(g)}</li>`).join('')}</ol>
+    <h3>توزيع الأنشطة حسب النوع</h3>
+    ${Object.entries(typeCount).map(([t,c]) => `<div class="row"><span style="width:130px">${esc(t)}</span><div class="bar" style="flex:1"><i style="width:${sessInRange.length ? Math.round(c/sessInRange.length*100) : 0}%"></i></div><span>${c}</span></div>`).join('')}
+  </div>
+  <div class="card"><h2>الشواهد</h2>
+    ${list.length ? `<div style="overflow-x:auto"><table><tr><th>التاريخ</th><th>الحصة</th><th>الفصل</th><th>النشاط</th><th>النتيجة</th><th>النجوم</th><th></th></tr>${rows}</table></div>` : '<p class="muted">لا توجد شواهد في هذا المدى.</p>'}
+  </div>
+  <div class="card"><h2>شاهد يدوي</h2>
+    <div class="row">
+      <input id="mLesson" type="number" min="1" max="7" placeholder="رقم الحصة">
+      <input id="mClass" placeholder="الفصل">
+      <input id="mAct" placeholder="النشاط">
+    </div>
+    <textarea id="mNote" rows="2" placeholder="ملاحظات المعلمة" style="margin-top:8px"></textarea>
+    <button class="btn" data-act="addManual">حفظ الشاهد</button>
+  </div>`;
+}
+
+// ===== المختبر (جزء جزئي) =====
+function labView(){
+  const today = S.quiet[dayKey()] || 0;
+  return `
+  <div class="card"><h2>نقاط الهدوء الصفي</h2>
+    <p class="muted">تُحفظ النقاط وتظهر في التقارير. لا تُسجَّل أي صوت.</p>
+    <div class="row"><span class="stat" style="min-width:120px">اليوم<b>${today}</b></div>
+    <button class="btn" data-act="quiet">+1 نقطة هدوء</button><button class="btn alt" data-act="quietReset">تصفير اليوم</button></div>
+  </div>
+  <div class="card alert">المختبر الافتراضي والنماذج ثلاثية الأبعاد ومقياس الضوضاء غير مبنية في هذا الإصدار. لم تُختبر هذه الأجزاء، ولا تُعد جاهزة.</div>`;
+}
+
+// ===== إنفوجرافيك الحصة =====
+function infoView(sess){
+  if (!sess) return `<div class="card">لا توجد بيانات لهذه الحصة.</div><button class="btn" data-act="go" data-page="schedule">عودة</button>`;
+  const run = sess.run;
+  const sm = run ? summarize(run) : null;
+  const steps = S.steps.filter(s => s.sessionId === sess.id);
+  const ev = S.evidence.filter(e => e.sessionId === sess.id);
+  const text = reportText(sess);
+  const mail = `mailto:${encodeURIComponent(S.settings.email)}?subject=${encodeURIComponent('تقرير حصة ' + (sess.period ?? ''))}&body=${encodeURIComponent(text)}`;
+  const wa = `https://wa.me/${waPhone(S.settings.phone)}?text=${encodeURIComponent(text)}`;
+  const stagesHtml = run ? run.stages.map((s,i) => {
+    const mark = {correct:'✔', wrong:'✘', skipped:'تُجاوزت لضيق الوقت', done:'عصف', pending:'—'}[s.status];
+    return `<tr><td>${i+1}</td><td>${esc(stName(s.station))}</td><td>${esc(s.bloom)}</td><td>${TYPE_LABEL[s.type]}</td><td>${mark}</td></tr>`;
+  }).join('') : '';
+  return `
+  <div class="row noprint"><button class="btn" data-act="go" data-page="schedule">رجوع</button>
+    <button class="btn alt" data-act="print">طباعة / حفظ PDF</button>
+    ${SCREEN ? '' : `<a class="btn alt" href="${mail}">إرسال بالبريد (يفتح التطبيق)</a>
+    <a class="btn alt" href="${wa}" target="_blank" rel="noopener">إرسال لجوال المعلمة (واتساب)</a>`}</div>
+  <div class="card">
+    <h2>بطاقة الحصة</h2>
+    <p>التاريخ: ${esc(sess.date)} · الحصة: ${sess.period ?? '—'} · الوقت: ${esc(PERIODS[(sess.period||1)-1]?.start || '')}</p>
+    <p>المعلمة: ${esc(S.settings.teacher)} · الفصل: ${esc(sess.className || '—')}</p>
+    ${DOMAINS[S.activities.find(a => a.id === sess.activityId)?.domain] ? `<p class="muted">هدف المجال: ${esc(DOMAINS[S.activities.find(a => a.id === sess.activityId).domain].goal)}</p>` : ''}
+    ${sess.madrasati ? `<p>الدرس المرفوع على مدرستي: ${esc(sess.madrasati)}</p>` : ''}
+    <p>النشاط: ${esc(actTitle(sess.activityId))} · المادة: ${esc(S.activities.find(a=>a.id===sess.activityId)?.subject || '—')} · المجال: ${esc(actDomain(sess.activityId) || '—')}</p>
+    ${sm ? `<p>المحطة البادئة: ${esc(stName(STATIONS[run.startIdx].key))} · الحالة: ${run.status === 'closed' ? esc(run.closedNote) : run.status === 'finished' ? 'مكتملة' : 'جارية'}</p>
+    <div class="grid">
+      <div class="stat">المراحل<b>${sm.total}</b></div><div class="stat">صحيح<b>${sm.correct}</b></div>
+      <div class="stat">خاطئ<b>${sm.wrong}</b></div><div class="stat">متجاوز<b>${sm.skipped}</b></div>
+      <div class="stat">النقاط<b>${sm.points}</b></div><div class="stat">النجوم<b>${'★'.repeat(sm.stars)||'—'}</b></div>
+    </div>
+    ${sm.teams ? `<p>${TEAMS.map(t => `${t}: ${sm.teams[t]}`).join(' · ')} — ${sm.winner === 'تعادل' ? 'تعادل' : 'الفائز: ' + sm.winner}</p>` : ''}
+    <h3>المراحل</h3>
+    <table><tr><th>#</th><th>المحطة</th><th>بلوم</th><th>النوع</th><th>الحالة</th></tr>${stagesHtml}</table>
+    <h3>الانتقالات بين المحطات</h3>
+    ${run && run.transitions.length ? run.transitions.map(t => `<div class="step">عند الدقيقة ${t.at}: من ${esc(stName(t.from))} إلى ${esc(stName(t.to))} (${esc(t.bloom)}) · أُجيب ${t.answered} · صحيح ${t.correct} · متجاوز ${t.skipped}</div>`).join('') : '<p class="muted">لا توجد انتقالات.</p>'}
+    ` : '<p class="muted">لم تُفتح رحلة لهذه الحصة.</p>'}
+    ${(sess.pastRuns || []).length ? '<h3>رحلات سابقة في الحصة نفسها</h3>' + sess.pastRuns.map(r => { const x = summarize(r); return `<div class="step">${esc(actTitle(sess.activityId))} · ${esc(r.closedNote || (r.status === 'finished' ? 'مكتملة' : 'جارية'))} · صحيح ${x.correct} من ${x.graded} · النقاط ${x.points}</div>`; }).join('') : ''}
+    <h3>خطوات الحصة</h3>
+    ${steps.length ? steps.map(s => `<div class="step">${new Date(s.at).toLocaleTimeString('ar-SA')} · ${esc(s.text)}</div>`).join('') : '<p class="muted">لا توجد خطوات مسجّلة.</p>'}
+    <h3>الشواهد</h3>
+    ${ev.length ? ev.map(e => `<div class="step">${esc(e.reason)}: ${esc(e.result)} ${e.note ? '— ' + esc(e.note) : ''}</div>`).join('') : '<p class="muted">لا توجد شواهد.</p>'}
+    <div class="row" style="margin-top:20px"><span>توقيع المعلمة: ______________</span><span>توقيع المديرة: ______________</span></div>
+  </div>`;
+}
+function reportText(sess){
+  const run = sess.run; const sm = run ? summarize(run) : null;
+  const lines = [
+    `تقرير حصة ${sess.period ?? ''} — ${sess.date}`,
+    `المعلمة: ${S.settings.teacher} · الفصل: ${sess.className || '—'}`,
+    `النشاط: ${actTitle(sess.activityId)}`,
+  ];
+  if (sm) lines.push(`المراحل: ${sm.total} · صحيح ${sm.correct} · خاطئ ${sm.wrong} · متجاوز ${sm.skipped} · النقاط ${sm.points}`);
+  if (run && run.status === 'closed') lines.push(run.closedNote);
+  return lines.join('\n');
+}
+
+// ===== الإجراءات =====
+const A = {
+  go({page: p}){ page = p; view = null; render(); },
+  timerToggle(){
+    const t = S.timer;
+    if (t.running){ t.acc += Date.now() - t.startedAt; t.running = false; }
+    else { t.startedAt = Date.now(); t.running = true; }
+    persist(); render();
+  },
+  timerReset(){
+    if (!confirm('إعادة ضبط المؤقت؟')) return;
+    S.timer = {running:false, startedAt:0, acc:0}; persist(); render();
+  },
+  startLesson({n}){
+    const row = S.schedule.find(r => r.n === Number(n));
+    const sess = {id: uid(), date: dayKey(), period: Number(n), className: row.className || '', activityId: row.activityId, startedAt: Date.now(), run: null};
+    S.sessions.push(sess);
+    S.currentSessionId = sess.id;
+    S.timer = {running:true, startedAt:Date.now(), acc:0};
+    step(sess, `بدء الحصة رقم ${n}${sess.className ? ' للفصل ' + sess.className : ''}`);
+    archiveSilently();
+    persist(); page = 'schedule'; view = null; render();
+  },
+  archiveDay(){ archiveSilently(); persist(); alert('تم حفظ جدول اليوم في الأرشيف.'); render(); },
+  pickActivity({id}){ const s = currentSession(); if (!s) return; s.activityId = id; persist(); render(); },
+  addActivity(){
+    const title = getVal('nTitle').trim();
+    if (!title) return alert('اكتبي عنوان النشاط أولاً.');
+    S.activities.push({id: uid(), title, subject: getVal('nSubject').trim(), type: getVal('nType').trim() || 'مسابقة',
+      domain: getVal('nDomain'), desc: getVal('nDesc').trim()});
+    persist(); render();
+  },
+  startJourney({team}){
+    const sess = currentSession();
+    if (!sess) return alert('ابدئي الحصة من جدول الحصص أولاً.');
+    if (sess.run && sess.run.status === 'active') return alert('توجد رحلة جارية في هذه الحصة.');
+    const startIdx = Number(getVal('startSt') || 0);
+    if (sess.run) sess.pastRuns = [...(sess.pastRuns || []), sess.run];
+    sess.run = newRun(startIdx, team === '1');
+    sess.madrasati = getVal('madrasati').trim();
+    sess.grade = getVal('gradeSel') || null;
+    step(sess, `فتح النشاط «${actTitle(sess.activityId)}» وبدء رحلة من محطة ${STATIONS[startIdx].name}${team==='1' ? ' بفريقين' : ''}`);
+    feedback = null; view = 'journey'; persist(); render();
+  },
+  goJourney(){ view = 'journey'; render(); },
+  hint(){
+    const run = activeRun(); const st = run && currentStage(run); if (!st) return;
+    st.used_hint = true; persist(); render();
+  },
+  answer({v}){
+    const sess = currentSession(); const run = sess?.run; if (!run || run.status !== 'active') return;
+    const st = currentStage(run); if (!st) return;
+    let given;
+    if (st.type === 'tf') given = v === 'true';
+    else if (st.type === 'mcq') given = Number(v);
+    else if (st.type === 'fill'){
+      given = getVal('fillIn').trim();
+      if (!given) return alert('اكتبي إجابتك أولاً.');
+    }
+    else if (st.type === 'order'){
+      if (st.picked.length !== st.items.length) return alert('رتّبي كل العناصر أولاً.');
+      given = st.picked.slice();
+    }
+    const r = gradeAnswer(run, st, given);
+    feedback = {ok: r.correct, points: r.points, bonus: r.bonus, explain: st.explain, correct: showAnswer(st)};
+    if (run.status === 'finished') finishRun(sess, run);
+    persist(); render();
+  },
+  pick({v}){
+    const st = currentStage(activeRun()); if (!st || st.type !== 'order') return;
+    const item = st.items[Number(v)]; if (!st.picked.includes(item)) st.picked.push(item);
+    persist(); render();
+  },
+  unpick(){
+    const st = currentStage(activeRun()); if (!st || st.type !== 'order') return;
+    st.picked.pop(); persist(); render();
+  },
+  idea(){
+    const st = currentStage(activeRun()); if (!st || st.type !== 'brainstorm') return;
+    const v = getVal('ideaIn').trim(); if (!v) return;
+    st.ideas.push(v); persist(); render();
+  },
+  brainDone(){
+    const sess = currentSession(); const run = sess?.run; const st = run && currentStage(run);
+    if (!st || st.type !== 'brainstorm') return;
+    completeBrainstorm(run, st);
+    feedback = {brain: true};
+    if (run.status === 'finished') finishRun(sess, run);
+    persist(); render();
+  },
+  timeJump(){
+    const sess = currentSession(); const run = sess?.run; if (!run) return;
+    const rec = transitionToTimeStation(run, currentMinute()); if (!rec) return;
+    feedback = {jump: rec};
+    addEvidence(sess, run, 'انتقال إلى محطة الوقت', `انتقال من ${stName(rec.from)} إلى ${stName(rec.to)} عند الدقيقة ${rec.at}`);
+    step(sess, `انتقال من محطة ${stName(rec.from)} إلى ${stName(rec.to)} عند الدقيقة ${rec.at}`);
+    persist(); render();
+  },
+  closeRun(){
+    const sess = currentSession(); const run = sess?.run;
+    if (!run || run.status !== 'active') return;
+    if (!confirm('إنهاء النشاط قبل اكتماله؟ سيتم تسجيل ما أُنجز.')) return;
+    closeRunState(run);
+    addEvidence(sess, run, 'إنهاء مبكر', run.closedNote);
+    step(sess, run.closedNote);
+    feedback = null; persist(); render();
+  },
+  openInfo({sid}){ view = 'info'; viewId = sid; render(); },
+  print(){ window.print(); },
+  exportBackup(){
+    const blob = new Blob([JSON.stringify(S, null, 2)], {type: 'application/json'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'rawaq-backup-' + dayKey() + '.json'; a.click();
+  },
+  quiet(){ const k = dayKey(); S.quiet[k] = (S.quiet[k]||0) + 1; persist(); render(); },
+  quietReset(){ if (!confirm('تصفير نقاط الهدوء لليوم؟')) return; S.quiet[dayKey()] = 0; persist(); render(); },
+  addManual(){
+    const note = getVal('mNote').trim();
+    const lesson = Number(getVal('mLesson'));
+    const cls = getVal('mClass').trim();
+    if (!lesson || !cls) return alert('أدخلي رقم الحصة والفصل لتسجيل الشاهد.');
+    S.evidence.push({id: uid(), kind: 'يدوي', reason: 'شاهد يدوي', date: dayKey(), sessionId: null, lesson, className: cls,
+      teacher: S.settings.teacher, activity: getVal('mAct').trim() || '—', domain: '', result: note || '—', points: null, stars: null, note: '', createdAt: Date.now()});
+    persist(); render();
+  },
+  delEv({id}){ if (!confirm('حذف هذا الشاهد؟')) return; S.evidence = S.evidence.filter(e => e.id !== id); persist(); render(); },
+  exportEv(){ downloadCsv('shawahed.csv', [['التاريخ','الحصة','الفصل','النشاط','النوع','النتيجة','النقاط','النجوم','ملاحظات'],
+    ...S.evidence.filter(e => inRange(e.date, ui.evFilter)).map(e => [e.date,e.lesson,e.className,e.activity,e.kind,e.result,e.points,e.stars,e.note])]); },
+  exportArch(){ downloadCsv('archive.csv', [['التاريخ','الحصة','الفصل','النشاط'],
+    ...S.archive.filter(a => inRange(a.date, ui.evFilter)).flatMap(a => a.rows.map(r => [a.date, r.n, r.className, actTitle(r.activityId)]))]); },
+};
+
+function finishRun(sess, run){
+  addEvidence(sess, run, 'اكتمال النشاط', '');
+  step(sess, `اكتمل النشاط: ${summarize(run).correct} صحيح من ${summarize(run).graded} مرحلة مُقيّمة`);
+}
+
+function archiveSilently(){
+  const rows = S.schedule.map(r => ({...r}));
+  const i = S.archive.findIndex(a => a.date === dayKey());
+  const entry = {date: dayKey(), rows};
+  if (i >= 0) S.archive[i] = entry; else S.archive.push(entry);
+}
+
+function downloadCsv(name, rows){
+  const csv = rows.map(r => r.map(c => `"${String(c ?? '').replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob = new Blob(['﻿' + csv], {type: 'text/csv;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name; a.click();
+}
+
+// ===== الربط بالأحداث =====
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]');
+  if (!el || el.disabled) return;
+  const fn = A[el.dataset.act];
+  if (fn){ e.preventDefault(); fn({...el.dataset}); }
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.sched){
+    const row = S.schedule.find(r => r.n === Number(t.dataset.sched));
+    if (row){ row[t.dataset.field] = t.value; persist(); }
+  } else if (t.dataset.set){
+    if (t.dataset.list) S.settings.classes = t.value.split(/[,،]/).map(s => s.trim()).filter(Boolean);
+    else S.settings[t.dataset.set] = t.value.trim();
+    persist(); render();
+  } else if (t.dataset.import){
+    const f = t.files[0]; if (!f) return;
+    f.text().then(txt => {
+      let o;
+      try{ o = JSON.parse(txt); }catch(err){ return alert('الملف ليس نسخة صالحة.'); }
+      if (!o || !Array.isArray(o.sessions) || !Array.isArray(o.evidence) || !o.settings) return alert('الملف ليس نسخة صالحة من منصة رواق.');
+      if (!confirm('استبدال كل البيانات الحالية بالنسخة المستوردة؟')) return;
+      S = {...structuredClone(DEFAULT_STATE), ...o};
+      persist(); render();
+    });
+  } else if (t.dataset.evf){
+    ui.evFilter = t.value; render();
+  }
+});
+setInterval(tickBits, 1000);
+render();
+</script>
+</body>
+</html>
