@@ -1,1 +1,3 @@
-https://id-preview--6e5cd308-7a59-4ff5-b1e1-10d4537e399f.lovable.app/?view=student-file
+# منصة تكافؤ — برنامج يسير التعليمي
+الرابط الرسمي: https://a1112009-dot.github.io/tkafu-yaseer-platform/
+رابط ملف الطالب: https://a1112009-dot.github.io/tkafu-yaseer-platform/?view=student-file
